@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tempe Sehat Nusantara | Produsen Tempe Premium</title>
+    <!-- Memuat Tailwind CSS untuk styling modern dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Lucide Icons untuk ikon-ikon bersih -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Konfigurasi Tailwind: Mengatur palet warna kustom dan font -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // Mengaktifkan dark mode berbasis class
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#0A192F', // Biru Tua (Deep Blue) - Dipertahankan untuk kesan premium
+                        'secondary-gray': '#E5E7EB', // Abu-abu Lembut (Light Gray)
+                        'accent-gold': '#FFD700', // Emas (Gold) - Melambangkan kualitas
+                        'accent-gold-dark': '#CCAC00', // Emas Gelap
+                        'surface-light': '#FFFFFF',
+                        'surface-dark': '#111827', // Latar belakang mode gelap
+                        'text-dark': '#000000',
+                        'text-light': '#FFFFFF',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Mengatur font utama, memastikan transisi halus untuk tema */
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Styling mode terang */
+        .light-mode {
+            background-color: theme('colors.surface-light');
+            color: theme('colors.text-dark');
+        }
+
+        /* Styling mode gelap */
+        .dark-mode {
+            background-color: theme('colors.surface-dark');
+            color: theme('colors.text-light');
+        }
+        
+        /* Gaya khusus untuk gambar latar di Dark Mode */
+        .hero-bg-image {
+            transition: filter 0.5s ease;
+        }
+
+        .dark-mode .hero-bg-image {
+            /* Menerapkan filter keabu-abuan (grayscale) dan kontras agar teks putih lebih menonjol */
+            filter: grayscale(0.5) contrast(0.8) brightness(0.7);
+        }
+
+        /* Animasi Kustom untuk elemen yang muncul */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Kelas untuk menerapkan animasi fadeInUp */
+        .animate-fadeInUp {
+            animation: fadeInUp 0.7s ease-out forwards;
+        }
+
+        /* Transisi halus untuk elemen interaktif */
+        .transition-ease {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Mengatur scrollbar agar tidak merusak desain */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: theme('colors.accent-gold');
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background-color: theme('colors.secondary-gray');
+        }
+        .dark-mode ::-webkit-scrollbar-track {
+            background-color: theme('colors.primary-dark');
+        }
+
+        /* Styling tombol CTA */
+        .cta-button {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .cta-button:hover {
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="light-mode">
+
+    <!-- Kontainer Utama Aplikasi -->
+    <div id="app-container">
+
+        <!-- HEADER / NAVIGASI -->
+        <header class="sticky top-0 z-50 transition-ease light-mode bg-surface-light/95 backdrop-blur-md dark:bg-surface-dark/95 shadow-md">
+            <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <!-- Ikon diganti menjadi 'leaf' untuk melambangkan alam/sehat -->
+                    <i data-lucide="leaf" class="w-8 h-8 text-accent-gold"></i>
+                    <a href="#" class="text-2xl font-serif font-bold text-primary-dark dark:text-text-light transition-ease">
+                        Tempe Sehat <span class="text-accent-gold">Nusantara</span>
+                    </a>
+                </div>
+
+                <!-- Navigasi Desktop -->
+                <div class="hidden lg:flex space-x-8 items-center">
+                    <a href="#tentang" data-lang-key="nav_about" class="nav-link text-lg font-medium hover:text-accent-gold transition-ease">Tentang Kami</a>
+                    <a href="#layanan" data-lang-key="nav_services" class="nav-link text-lg font-medium hover:text-accent-gold transition-ease">Keunggulan</a>
+                    <a href="#katalog" data-lang-key="nav_catalog" class="nav-link text-lg font-medium hover:text-accent-gold transition-ease">Katalog Produk</a>
+                    <a href="#testimoni" data-lang-key="nav_testi" class="nav-link text-lg font-medium hover:text-accent-gold transition-ease">Testimoni</a>
+                    <a href="#kontak" data-lang-key="nav_contact" class="nav-link text-lg font-medium hover:text-accent-gold transition-ease">Kontak Kami</a>
+                </div>
+
+                <!-- Kontrol Samping (Mode, Bahasa, Menu Mobile) -->
+                <div class="flex items-center space-x-3">
+                    <!-- Tombol Pengubah Bahasa -->
+                    <button id="lang-toggle" class="px-3 py-1.5 rounded-full text-sm font-semibold border border-primary-dark dark:border-text-light hover:bg-secondary-gray dark:hover:bg-primary-dark transition-ease">
+                        ID | EN
+                    </button>
+
+                    <!-- Tombol Mode Terang/Gelap -->
+                    <button id="theme-toggle" class="p-2 rounded-full bg-secondary-gray dark:bg-primary-dark hover:ring-2 hover:ring-accent-gold transition-ease">
+                        <!-- Ikon akan diisi oleh JavaScript -->
+                    </button>
+
+                    <!-- Tombol Menu Mobile (Burger Icon) -->
+                    <button id="mobile-menu-button" class="lg:hidden p-2 rounded-full bg-secondary-gray dark:bg-primary-dark hover:ring-2 hover:ring-accent-gold transition-ease">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Menu Mobile (Tersembunyi secara default) -->
+            <div id="mobile-menu" class="lg:hidden absolute top-full left-0 w-full light-mode bg-surface-light dark:bg-surface-dark shadow-lg transform -translate-y-full opacity-0 pointer-events-none transition-all duration-300 ease-in-out">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col items-center">
+                    <a href="#tentang" data-lang-key="nav_about" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium hover:bg-secondary-gray dark:hover:bg-primary-dark w-full text-center transition-ease">Tentang Kami</a>
+                    <a href="#layanan" data-lang-key="nav_services" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium hover:bg-secondary-gray dark:hover:bg-primary-dark w-full text-center transition-ease">Keunggulan</a>
+                    <a href="#katalog" data-lang-key="nav_catalog" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium hover:bg-secondary-gray dark:hover:bg-primary-dark w-full text-center transition-ease">Katalog Produk</a>
+                    <a href="#testimoni" data-lang-key="nav_testi" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium hover:bg-secondary-gray dark:hover:bg-primary-dark w-full text-center transition-ease">Testimoni</a>
+                    <a href="#kontak" data-lang-key="nav_contact" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium hover:bg-secondary-gray dark:hover:bg-primary-dark w-full text-center transition-ease">Kontak Kami</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- HERO SECTION (Diperbarui dengan Gambar Tempe) -->
+        <section id="hero" class="relative h-[70vh] min-h-[500px] flex items-center justify-center text-center overflow-hidden">
+            <!-- Background Image -->
+            <div class="absolute inset-0 z-[-2]">
+                <!-- Tambahkan kelas hero-bg-image untuk styling filter di Dark Mode -->
+                <img src="https://i.imgur.com/gA9mUqW.jpeg" alt="Tempe segar diiris" class="w-full h-full object-cover hero-bg-image">
+            </div>
+            <!-- Dark Overlay (Ubah kelas dark:bg-opacity-0 untuk mempertahankan gambar di Dark Mode) -->
+            <!-- Di Dark Mode, overlay akan lebih transparan (opacity 20) sehingga gambar terlihat -->
+            <div class="absolute inset-0 bg-primary-dark/70 dark:bg-primary-dark/20 z-[-1] transition-colors duration-500"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white relative">
+                <!-- Judul Utama -->
+                <h1 data-lang-key="hero_title" class="animate-fadeInUp text-4xl sm:text-6xl lg:text-7xl font-serif font-extrabold leading-tight mb-4" style="animation-delay: 0.1s;">
+                    Tempe Berkualitas Premium
+                </h1>
+                <!-- Tagline Inspiratif -->
+                <p data-lang-key="hero_tagline" class="animate-fadeInUp text-lg sm:text-xl text-gray-200 max-w-3xl mx-auto mb-8" style="animation-delay: 0.3s;">
+                    Dibuat dari kedelai pilihan dengan proses higienis untuk cita rasa terbaik dan gizi seimbang.
+                </p>
+                <!-- Tombol CTA (diubah ke #katalog) -->
+                <a href="#katalog" data-lang-key="hero_cta" class="cta-button inline-block px-10 py-4 text-lg font-semibold rounded-lg bg-accent-gold text-primary-dark hover:bg-accent-gold-dark transition-ease animate-fadeInUp" style="animation-delay: 0.5s;">
+                    Lihat Produk
+                </a>
+            </div>
+        </section>
+
+        <!-- TENTANG KAMI SECTION (Diperbarui) -->
+        <section id="tentang" class="py-20 sm:py-28 light-mode bg-secondary-gray dark:bg-primary-dark transition-ease">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 data-lang-key="about_title" class="text-3xl sm:text-4xl font-serif font-bold text-primary-dark dark:text-text-light animate-fadeInUp" style="animation-delay: 0.1s;">Tentang Kami</h2>
+                    <p data-lang-key="about_subtitle" class="text-lg text-gray-600 dark:text-gray-400 mt-2 animate-fadeInUp" style="animation-delay: 0.2s;">Lebih dari sekadar tempe, kami menyajikan kesehatan.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <!-- Deskripsi Perusahaan -->
+                    <div class="space-y-6 animate-fadeInUp" style="animation-delay: 0.3s;">
+                        <p data-lang-key="about_desc_1" class="text-gray-700 dark:text-gray-300 leading-relaxed text-lg">
+                            **Tempe Sehat Nusantara** adalah produsen tempe rumahan yang berkomitmen tinggi pada kualitas dan kebersihan. Kami percaya bahwa makanan tradisional Indonesia layak mendapatkan standar produksi modern tanpa kehilangan cita rasa aslinya.
+                        </p>
+                        <p data-lang-key="about_desc_2" class="text-gray-700 dark:text-gray-300 leading-relaxed text-lg">
+                            Berawal dari dapur sederhana di Ranggong, kami kini hadir untuk memenuhi kebutuhan protein nabati keluarga Indonesia dengan produk yang tidak hanya lezat, tetapi juga sehat dan higienis.
+                        </p>
+                    </div>
+
+                    <!-- Visi Misi -->
+                    <div class="bg-surface-light dark:bg-surface-dark p-8 rounded-xl shadow-lg border-t-4 border-accent-gold animate-fadeInUp" style="animation-delay: 0.4s;">
+                        <div class="space-y-6">
+                            <div>
+                                <h3 data-lang-key="about_vision_title" class="text-2xl font-serif font-bold text-primary-dark dark:text-accent-gold flex items-center mb-2">
+                                    <i data-lucide="eye" class="w-5 h-5 mr-2"></i> Visi Kami
+                                </h3>
+                                <p data-lang-key="about_vision_text" class="text-gray-700 dark:text-gray-300">
+                                    Menjadi produsen tempe terpercaya yang mengangkat kuliner tradisional Indonesia melalui kualitas, kebersihan, dan inovasi.
+                                </p>
+                            </div>
+                            <div>
+                                <h3 data-lang-key="about_mission_title" class="text-2xl font-serif font-bold text-primary-dark dark:text-accent-gold flex items-center mb-2">
+                                    <i data-lucide="target" class="w-5 h-5 mr-2"></i> Misi Kami
+                                </h3>
+                                <ul class="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-1">
+                                    <li data-lang-key="about_mission_1">Menggunakan kedelai pilihan berkualitas terbaik.</li>
+                                    <li data-lang-key="about_mission_2">Menjaga proses produksi yang higienis dan alami.</li>
+                                    <li data-lang-key="about_mission_3">Memberikan produk tempe yang sehat dan bergizi untuk masyarakat.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LAYANAN SECTION (Diperbarui menjadi Keunggulan Produk) -->
+        <section id="layanan" class="py-20 sm:py-28 light-mode bg-surface-light dark:bg-surface-dark transition-ease">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 data-lang-key="services_title" class="text-3xl sm:text-4xl font-serif font-bold text-primary-dark dark:text-text-light animate-fadeInUp" style="animation-delay: 0.1s;">Keunggulan Produk Kami</h2>
+                    <p data-lang-key="services_subtitle" class="text-lg text-gray-600 dark:text-gray-400 mt-2 animate-fadeInUp" style="animation-delay: 0.2s;">Empat pilar yang kami jaga untuk Anda.</p>
+                </div>
+
+                <!-- Grid Keunggulan -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Kartu 1: Bersih -->
+                    <div class="service-card p-6 rounded-xl shadow-xl hover:shadow-2xl light-mode bg-surface-light dark:bg-primary-dark border border-secondary-gray dark:border-gray-700 transform hover:scale-[1.02] transition-ease animate-fadeInUp" style="animation-delay: 0.3s;">
+                        <i data-lucide="sparkles" class="w-10 h-10 text-accent-gold mb-4"></i>
+                        <h3 data-lang-key="service_1_title" class="text-xl font-serif font-semibold mb-3 text-primary-dark dark:text-text-light">Bersih & Higienis</h3>
+                        <p data-lang-key="service_1_desc" class="text-gray-600 dark:text-gray-400">Proses produksi kami menjunjung tinggi standar kebersihan untuk menjamin tempe bebas dari kontaminasi.</p>
+                    </div>
+
+                    <!-- Kartu 2: Menarik -->
+                    <div class="service-card p-6 rounded-xl shadow-xl hover:shadow-2xl light-mode bg-surface-light dark:bg-primary-dark border border-secondary-gray dark:border-gray-700 transform hover:scale-[1.02] transition-ease animate-fadeInUp" style="animation-delay: 0.4s;">
+                        <i data-lucide="package" class="w-10 h-10 text-accent-gold mb-4"></i>
+                        <h3 data-lang-key="service_2_title" class="text-xl font-serif font-semibold mb-3 text-primary-dark dark:text-text-light">Kemasan Menarik</h3>
+                        <p data-lang-key="service_2_desc" class="text-gray-600 dark:text-gray-400">Dikemas secara modern dan rapi, menjaga kualitas tempe tetap awet dan tampil menarik di dapur Anda.</p>
+                    </div>
+
+                    <!-- Kartu 3: Sehat -->
+                    <div class="service-card p-6 rounded-xl shadow-xl hover:shadow-2xl light-mode bg-surface-light dark:bg-primary-dark border border-secondary-gray dark:border-gray-700 transform hover:scale-[1.02] transition-ease animate-fadeInUp" style="animation-delay: 0.5s;">
+                        <i data-lucide="heart-pulse" class="w-10 h-10 text-accent-gold mb-4"></i>
+                        <h3 data-lang-key="service_3_title" class="text-xl font-serif font-semibold mb-3 text-primary-dark dark:text-text-light">Alami & Sehat</h3>
+                        <p data-lang-key="service_3_desc" class="text-gray-600 dark:text-gray-400">Dibuat dari fermentasi alami tanpa tambahan bahan pengawet, pengenyal, atau pemutih. Murni dan sehat.</p>
+                    </div>
+
+                    <!-- Kartu 4: Bergizi -->
+                    <div class="service-card p-6 rounded-xl shadow-xl hover:shadow-2xl light-mode bg-surface-light dark:bg-primary-dark border border-secondary-gray dark:border-gray-700 transform hover:scale-[1.02] transition-ease animate-fadeInUp" style="animation-delay: 0.6s;">
+                        <i data-lucide="bean" class="w-10 h-10 text-accent-gold mb-4"></i>
+                        <h3 data-lang-key="service_4_title" class="text-xl font-serif font-semibold mb-3 text-primary-dark dark:text-text-light">Kaya Gizi</h3>
+                        <p data-lang-key="service_4_desc" class="text-gray-600 dark:text-gray-400">Sumber protein nabati, serat, dan vitamin yang sangat baik untuk mendukung pola hidup sehat keluarga Anda.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KATALOG PRODUK SECTION (Diperbarui) -->
+        <section id="katalog" class="py-20 sm:py-28 light-mode bg-secondary-gray dark:bg-surface-dark transition-ease">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 data-lang-key="catalog_title" class="text-3xl sm:text-4xl font-serif font-bold text-primary-dark dark:text-text-light animate-fadeInUp" style="animation-delay: 0.1s;">Katalog Tempe Kami</h2>
+                    <p data-lang-key="catalog_subtitle" class="text-lg text-gray-600 dark:text-gray-400 mt-2 animate-fadeInUp" style="animation-delay: 0.2s;">Tersedia dalam dua ukuran praktis.</p>
+                </div>
+
+                <!-- Grid Produk (Hanya 2 produk) -->
+                <div id="product-list" class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <!-- Produk akan di-render oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONI KLIEN SECTION (Diperbarui dengan 6 Klien) -->
+        <section id="testimoni" class="py-20 sm:py-28 light-mode bg-surface-light dark:bg-primary-dark transition-ease">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 data-lang-key="testi_title" class="text-3xl sm:text-4xl font-serif font-bold text-primary-dark dark:text-text-light animate-fadeInUp" style="animation-delay: 0.1s;">Apa Kata Pelanggan Kami?</h2>
+                    <p data-lang-key="testi_subtitle" class="text-lg text-gray-600 dark:text-gray-400 mt-2 animate-fadeInUp" style="animation-delay: 0.2s;">Kepuasan Anda adalah prioritas kami.</p>
+                </div>
+
+                <!-- Grid Testimoni (Sekarang 6) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Testimoni 1 -->
+                    <div class="p-6 rounded-xl shadow-xl light-mode bg-secondary-gray dark:bg-surface-dark/80 border border-secondary-gray dark:border-gray-700 animate-fadeInUp" style="animation-delay: 0.3s;">
+                        <i data-lucide="quote" class="w-8 h-8 text-accent-gold mb-3"></i>
+                        <p data-lang-key="testi_1_quote" class="italic text-gray-700 dark:text-gray-300 mb-4">"Tempenya enak sekali rasanya, gurih dan padat. Anak saya yang biasanya susah makan tempe jadi suka. Benar-benar sehat!"</p>
+                        <p data-lang-key="testi_1_author" class="font-semibold text-primary-dark dark:text-text-light">- Aiman Dwi Irianto</p>
+                    </div>
+                    <!-- Testimoni 2 -->
+                    <div class="p-6 rounded-xl shadow-xl light-mode bg-secondary-gray dark:bg-surface-dark/80 border border-secondary-gray dark:border-gray-700 animate-fadeInUp" style="animation-delay: 0.4s;">
+                        <i data-lucide="quote" class="w-8 h-8 text-accent-gold mb-3"></i>
+                        <p data-lang-key="testi_2_quote" class="italic text-gray-700 dark:text-gray-300 mb-4">"Saya pakai untuk usaha katering. Tempenya awet, tidak cepat bau, dan tidak mudah hancur saat dimasak. Kualitasnya stabil."</p>
+                        <p data-lang-key="testi_2_author" class="font-semibold text-primary-dark dark:text-text-light">- Eva Ulandari</p>
+                    </div>
+                    <!-- Testimoni 3 -->
+                    <div class="p-6 rounded-xl shadow-xl light-mode bg-secondary-gray dark:bg-surface-dark/80 border border-secondary-gray dark:border-gray-700 animate-fadeInUp" style="animation-delay: 0.5s;">
+                        <i data-lucide="quote" class="w-8 h-8 text-accent-gold mb-3"></i>
+                        <p data-lang-key="testi_3_quote" class="italic text-gray-700 dark:text-gray-300 mb-4">"Suka sekali dengan kemasannya yang menarik dan bersih. Terlihat beda dari tempe di pasaran. Rasanya juga konsisten!"</p>
+                        <p data-lang-key="testi_3_author" class="font-semibold text-primary-dark dark:text-text-light">- Sohita</p>
+                    </div>
+                    <!-- Testimoni 4 (Baru) -->
+                    <div class="p-6 rounded-xl shadow-xl light-mode bg-secondary-gray dark:bg-surface-dark/80 border border-secondary-gray dark:border-gray-700 animate-fadeInUp" style="animation-delay: 0.6s;">
+                        <i data-lucide="quote" class="w-8 h-8 text-accent-gold mb-3"></i>
+                        <p data-lang-key="testi_4_quote" class="italic text-gray-700 dark:text-gray-300 mb-4">"Kemasannya rapi dan modern. Tempenya padat, tidak ada yang hancur. Kualitasnya premium, sangat direkomendasikan."</p>
+                        <p data-lang-key="testi_4_author" class="font-semibold text-primary-dark dark:text-text-light">- Chahya Rasya MT Umar</p>
+                    </div>
+                    <!-- Testimoni 5 (Baru) -->
+                    <div class="p-6 rounded-xl shadow-xl light-mode bg-secondary-gray dark:bg-surface-dark/80 border border-secondary-gray dark:border-gray-700 animate-fadeInUp" style="animation-delay: 0.7s;">
+                        <i data-lucide="quote" class="w-8 h-8 text-accent-gold mb-3"></i>
+                        <p data-lang-key="testi_5_quote" class="italic text-gray-700 dark:text-gray-300 mb-4">"Sehat dan alami. Saya bisa lihat butiran kedelainya utuh. Rasanya murni tempe, tidak ada rasa aneh."</p>
+                        <p data-lang-key="testi_5_author" class="font-semibold text-primary-dark dark:text-text-light">- Maria A Kristi Rahalus</p>
+                    </div>
+                    <!-- Testimoni 6 (Baru) -->
+                    <div class="p-6 rounded-xl shadow-xl light-mode bg-secondary-gray dark:bg-surface-dark/80 border border-secondary-gray dark:border-gray-700 animate-fadeInUp" style="animation-delay: 0.8s;">
+                        <i data-lucide="quote" class="w-8 h-8 text-accent-gold mb-3"></i>
+                        <p data-lang-key="testi_6_quote" class="italic text-gray-700 dark:text-gray-300 mb-4">"Ini tempe andalan saya! Awet di kulkas, tidak cepat menghitam, dan selalu jadi rebutan kalau sudah dimasak."</p>
+                        <p data-lang-key="testi_6_author" class="font-semibold text-primary-dark dark:text-text-light">- Paulina Fenanlampir</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KONTAK KAMI SECTION (Diperbarui dengan Google Maps) -->
+        <section id="kontak" class="py-20 sm:py-28 light-mode bg-secondary-gray dark:bg-primary-dark transition-ease">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 data-lang-key="contact_title" class="text-3xl sm:text-4xl font-serif font-bold text-primary-dark dark:text-text-light animate-fadeInUp" style="animation-delay: 0.1s;">Kontak & Pemesanan</h2>
+                    <p data-lang-key="contact_subtitle" class="text-lg text-gray-600 dark:text-gray-400 mt-2 animate-fadeInUp" style="animation-delay: 0.2s;">Hubungi kami untuk pemesanan atau kemitraan.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Form Kontak -->
+                    <div class="light-mode bg-surface-light dark:bg-surface-dark p-8 rounded-xl shadow-xl animate-fadeInUp" style="animation-delay: 0.3s;">
+                        <h3 data-lang-key="form_title" class="text-2xl font-serif font-bold mb-6 text-primary-dark dark:text-accent-gold">Kirim Pesan Anda</h3>
+                        <form id="contact-form" class="space-y-4">
+                            <div>
+                                <label for="name" data-lang-key="form_name" class="block text-sm font-medium mb-1">Nama Lengkap</label>
+                                <input type="text" id="name" required class="w-full px-4 py-2 border rounded-md focus:ring-accent-gold focus:border-accent-gold dark:bg-gray-800 dark:border-gray-700 dark:text-text-light">
+                            </div>
+                            <div>
+                                <label for="email" data-lang-key="form_email" class="block text-sm font-medium mb-1">Email Anda</label>
+                                <input type="email" id="email" required class="w-full px-4 py-2 border rounded-md focus:ring-accent-gold focus:border-accent-gold dark:bg-gray-800 dark:border-gray-700 dark:text-text-light">
+                            </div>
+                            <div>
+                                <label for="message" data-lang-key="form_message" class="block text-sm font-medium mb-1">Pesan Anda</label>
+                                <textarea id="message" rows="4" required class="w-full px-4 py-2 border rounded-md focus:ring-accent-gold focus:border-accent-gold dark:bg-gray-800 dark:border-gray-700 dark:text-text-light"></textarea>
+                            </div>
+                            <button type="submit" data-lang-key="form_submit" class="cta-button w-full px-4 py-2 text-lg font-semibold rounded-md bg-accent-gold text-primary-dark hover:bg-accent-gold-dark transition-ease">
+                                Kirim Pesan
+                            </button>
+                            <p id="form-message" class="text-center mt-3 text-green-600 dark:text-green-400 hidden" data-lang-key="form_success">Pesan Anda telah terkirim! Terima kasih.</p>
+                        </form>
+                    </div>
+
+                    <!-- Informasi Kontak & Sosmed & Peta (Diperbarui) -->
+                    <div class="space-y-6 animate-fadeInUp" style="animation-delay: 0.4s;">
+                        <h3 data-lang-key="info_title" class="text-2xl font-serif font-bold text-primary-dark dark:text-accent-gold">Info Kontak Kami</h3>
+                        <div class="space-y-4 text-gray-700 dark:text-gray-300">
+                            <p class="flex items-start">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-accent-gold mr-3 mt-1 flex-shrink-0"></i>
+                                <span data-lang-key="info_address">JLN. BTN RANGGONG PERMAI BLOK C11 NO 6.</span>
+                            </p>
+                            <p class="flex items-center">
+                                <i data-lucide="mail" class="w-5 h-5 text-accent-gold mr-3"></i>
+                                <span data-lang-key="info_email_addr">produsentempe@gmail.com</span>
+                            </p>
+                            <p class="flex items-center">
+                                <i data-lucide="phone" class="w-5 h-5 text-accent-gold mr-3"></i>
+                                <span data-lang-key="info_phone">+62 812-3456-7890</span>
+                            </p>
+                        </div>
+
+                        <!-- Tautan Media Sosial -->
+                        <div class="flex space-x-4 pt-4">
+                            <a href="#" target="_blank" aria-label="WhatsApp" class="p-3 rounded-full light-mode bg-surface-light dark:bg-surface-dark text-primary-dark dark:text-text-light hover:text-accent-gold hover:ring-2 hover:ring-accent-gold transition-ease">
+                                <i data-lucide="message-circle" class="w-6 h-6"></i>
+                            </a>
+                            <a href="#" target="_blank" aria-label="Instagram" class="p-3 rounded-full light-mode bg-surface-light dark:bg-surface-dark text-primary-dark dark:text-text-light hover:text-accent-gold hover:ring-2 hover:ring-accent-gold transition-ease">
+                                <i data-lucide="instagram" class="w-6 h-6"></i>
+                            </a>
+                        </div>
+                        
+                        <!-- Google Maps (Baru) -->
+                        <div class="mt-8">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3973.696348981444!2d119.4442167750196!3d-5.151708894824716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dbf1d310652d88f%3A0xe5a32b2d1373!2sKost%20Ranggong%20Permai!5e0!3m2!1sen!2sid!4v1731505790514!5m2!1sen!2sid" 
+                                class="w-full h-80 rounded-lg shadow-lg border border-secondary-gray dark:border-gray-700" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="light-mode bg-primary-dark dark:bg-surface-dark pt-12 pb-8 text-text-light transition-ease">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+                    <!-- Kolom 1: Logo & Deskripsi Singkat -->
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-2">
+                            <i data-lucide="leaf" class="w-6 h-6 text-accent-gold"></i>
+                            <span class="text-xl font-serif font-bold">Tempe Sehat <span class="text-accent-gold">Nusantara</span></span>
+                        </div>
+                        <p data-lang-key="footer_slogan" class="text-gray-400 text-sm">Cita Rasa Tradisi, Kualitas Modern.</p>
+                    </div>
+
+                    <!-- Kolom 2: Link Cepat -->
+                    <div>
+                        <h4 data-lang-key="footer_quick_links" class="text-lg font-semibold mb-4 text-accent-gold">Link Cepat</h4>
+                        <ul class="space-y-2 text-gray-400 text-sm">
+                            <li><a href="#hero" data-lang-key="nav_home" class="hover:text-text-light transition-ease">Beranda</a></li>
+                            <li><a href="#layanan" data-lang-key="nav_services" class="hover:text-text-light transition-ease">Keunggulan</a></li>
+                            <li><a href="#katalog" data-lang-key="nav_catalog" class="hover:text-text-light transition-ease">Katalog Produk</a></li>
+                            <li><a href="#" data-lang-key="footer_privacy" class="hover:text-text-light transition-ease">Kebijakan Privasi</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Kolom 3: Layanan (Keunggulan) -->
+                    <div>
+                        <h4 data-lang-key="footer_services" class="text-lg font-semibold mb-4 text-accent-gold">Keunggulan</h4>
+                        <ul class="space-y-2 text-gray-400 text-sm">
+                            <li data-lang-key="service_1_title_short">Bersih & Higienis</li>
+                            <li data-lang-key="service_2_title_short">Kemasan Menarik</li>
+                            <li data-lang-key="service_3_title_short">Alami & Sehat</li>
+                            <li data-lang-key="service_4_title_short">Kaya Gizi</li>
+                        </ul>
+                    </div>
+
+                    <!-- Kolom 4: Berlangganan (Mockup) -->
+                    <div>
+                        <h4 data-lang-key="footer_newsletter" class="text-lg font-semibold mb-4 text-accent-gold">Info Reseller</h4>
+                        <p data-lang-key="footer_sub_text" class="text-gray-400 text-sm mb-3">Dapatkan info kemitraan terbaru.</p>
+                        <form class="flex">
+                            <input type="email" data-lang-key="footer_email_placeholder" placeholder="Email Anda" class="px-3 py-2 rounded-l-md w-full text-primary-dark">
+                            <button type="submit" data-lang-key="footer_subscribe_btn" class="px-4 py-2 bg-accent-gold text-primary-dark rounded-r-md hover:bg-accent-gold-dark transition-ease">
+                                Daftar
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Hak Cipta -->
+                <div class="border-t border-gray-700 pt-6 mt-6 text-center text-sm text-gray-400">
+                    <p data-lang-key="footer_copyright">
+                        &copy; 2025 Tempe Sehat Nusantara. Semua Hak Dilindungi.
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- MODAL DETAIL PRODUK (POPUP) -->
+        <div id="product-modal" class="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-[100] hidden backdrop-blur-sm transition-opacity duration-300">
+            <div id="modal-content-wrapper" class="light-mode bg-surface-light dark:bg-surface-dark w-11/12 md:w-2/3 lg:w-1/2 p-6 md:p-10 rounded-xl shadow-2xl relative transform scale-95 opacity-0 transition-all duration-300">
+                <button id="close-modal" class="absolute top-4 right-4 p-2 rounded-full light-mode bg-secondary-gray dark:bg-primary-dark hover:bg-red-500 hover:text-white transition-ease">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+                <div id="modal-body">
+                    <!-- Konten Detail Produk akan diisi oleh JavaScript -->
+                    <img id="modal-image" src="" alt="Detail Produk" class="w-full h-48 md:h-64 object-cover rounded-lg mb-4">
+                    <h3 id="modal-name" class="text-3xl font-serif font-bold mb-3 text-primary-dark dark:text-accent-gold"></h3>
+                    <p id="modal-price" class="text-2xl font-semibold mb-4 text-accent-gold-dark dark:text-accent-gold"></p>
+                    <p id="modal-full-desc" class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6"></p>
+                    <div id="modal-features" class="space-y-2">
+                        <h4 data-lang-key="modal_features_title" class="text-xl font-semibold mb-2 text-primary-dark dark:text-text-light">Fitur Utama:</h4>
+                        <ul id="modal-feature-list" class="list-disc list-inside text-gray-700 dark:text-gray-300 ml-4">
+                            <!-- Fitur akan diisi oleh JavaScript -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SCRIPT JAVASCRIPT (Diperbarui dengan Konten Tempe dan 6 Testimoni) -->
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // 1. DATA APLIKASI (untuk Terjemahan dan Katalog)
+        
+        // Data Terjemahan (Diperbarui untuk Produsen Tempe)
+        const translations = {
+            id: {
+                nav_about: 'Tentang Kami', nav_services: 'Keunggulan', nav_catalog: 'Katalog Produk', nav_testi: 'Testimoni', nav_contact: 'Kontak Kami', nav_home: 'Beranda',
+                hero_title: 'Tempe Berkualitas Premium',
+                hero_tagline: 'Dibuat dari kedelai pilihan dengan proses higienis untuk cita rasa terbaik dan gizi seimbang.',
+                hero_cta: 'Lihat Produk',
+                about_title: 'Tentang Kami', about_subtitle: 'Lebih dari sekadar tempe, kami menyajikan kesehatan.',
+                about_desc_1: '**Tempe Sehat Nusantara** adalah produsen tempe rumahan yang berkomitmen tinggi pada kualitas dan kebersihan. Kami percaya bahwa makanan tradisional Indonesia layak mendapatkan standar produksi modern tanpa kehilangan cita rasa aslinya.',
+                about_desc_2: 'Berawal dari dapur sederhana di Ranggong, kami kini hadir untuk memenuhi kebutuhan protein nabati keluarga Indonesia dengan produk yang tidak hanya lezat, tetapi juga sehat dan higienis.',
+                about_vision_title: 'Visi Kami', about_vision_text: 'Menjadi produsen tempe terpercaya yang mengangkat kuliner tradisional Indonesia melalui kualitas, kebersihan, dan inovasi.',
+                about_mission_title: 'Misi Kami', about_mission_1: 'Menggunakan kedelai pilihan berkualitas terbaik.',
+                about_mission_2: 'Menjaga proses produksi yang higienis dan alami.', about_mission_3: 'Memberikan produk tempe yang sehat dan bergizi untuk masyarakat.',
+                services_title: 'Keunggulan Produk Kami', services_subtitle: 'Empat pilar yang kami jaga untuk Anda.',
+                service_1_title: 'Bersih & Higienis', service_1_desc: 'Proses produksi kami menjunjung tinggi standar kebersihan untuk menjamin tempe bebas dari kontaminasi.',
+                service_2_title: 'Kemasan Menarik', service_2_desc: 'Dikemas secara modern dan rapi, menjaga kualitas tempe tetap awet dan tampil menarik di dapur Anda.',
+                service_3_title: 'Alami & Sehat', service_3_desc: 'Dibuat dari fermentasi alami tanpa tambahan bahan pengawet, pengenyal, atau pemutih. Murni dan sehat.',
+                service_4_title: 'Kaya Gizi', service_4_desc: 'Sumber protein nabati, serat, dan vitamin yang sangat baik untuk mendukung pola hidup sehat keluarga Anda.',
+                catalog_title: 'Katalog Tempe Kami', catalog_subtitle: 'Tersedia dalam dua ukuran praktis.',
+                testi_title: 'Apa Kata Pelanggan Kami?', testi_subtitle: 'Kepuasan Anda adalah prioritas kami.',
+                testi_1_quote: '"Tempenya enak sekali rasanya, gurih dan padat. Anak saya yang biasanya susah makan tempe jadi suka. Benar-benar sehat!"',
+                testi_1_author: '- Aiman Dwi Irianto',
+                testi_2_quote: '"Saya pakai untuk usaha katering. Tempenya awet, tidak cepat bau, dan tidak mudah hancur saat dimasak. Kualitasnya stabil."',
+                testi_2_author: '- Eva Ulandari',
+                testi_3_quote: '"Suka sekali dengan kemasannya yang menarik dan bersih. Terlihat beda dari tempe di pasaran. Rasanya juga konsisten!"',
+                testi_3_author: '- Sohita',
+                testi_4_quote: '"Kemasannya rapi dan modern. Tempenya padat, tidak ada yang hancur. Kualitasnya premium, sangat direkomendasikan."',
+                testi_4_author: '- Chahya Rasya MT Umar',
+                testi_5_quote: '"Sehat dan alami. Saya bisa lihat butiran kedelainya utuh. Rasanya murni tempe, tidak ada rasa aneh."',
+                testi_5_author: '- Maria A Kristi Rahalus',
+                testi_6_quote: '"Ini tempe andalan saya! Awet di kulkas, tidak cepat menghitam, dan selalu jadi rebutan kalau sudah dimasak."',
+                testi_6_author: '- Paulina Fenanlampir',
+                contact_title: 'Kontak & Pemesanan', contact_subtitle: 'Hubungi kami untuk pemesanan atau kemitraan.',
+                form_title: 'Kirim Pesan Anda', form_name: 'Nama Lengkap', form_email: 'Email Anda', form_message: 'Pesan Anda', form_submit: 'Kirim Pesan',
+                form_success: 'Pesan Anda telah terkirim! Terima kasih.',
+                info_title: 'Info Kontak Kami', info_address: 'JLN. BTN RANGGONG PERMAI BLOK C11 NO 6.', info_email_addr: 'produsentempe@gmail.com', info_phone: '+62 812-3456-7890',
+                footer_slogan: 'Cita Rasa Tradisi, Kualitas Modern.', footer_quick_links: 'Link Cepat', footer_privacy: 'Kebijakan Privasi',
+                footer_services: 'Keunggulan', service_1_title_short: 'Bersih & Higienis', service_2_title_short: 'Kemasan Menarik', service_3_title_short: 'Alami & Sehat', service_4_title_short: 'Kaya Gizi',
+                footer_newsletter: 'Info Reseller', footer_sub_text: 'Dapatkan info kemitraan terbaru.', footer_email_placeholder: 'Email Anda', footer_subscribe_btn: 'Daftar',
+                footer_copyright: '&copy; 2025 Tempe Sehat Nusantara. Semua Hak Dilindungi.',
+                modal_features_title: 'Fitur Utama:',
+                product_cta: 'Lihat Detail',
+                product_btn_close: 'Tutup',
+            },
+            en: {
+                nav_about: 'About Us', nav_services: 'Excellence', nav_catalog: 'Product Catalog', nav_testi: 'Testimonials', nav_contact: 'Contact Us', nav_home: 'Home',
+                hero_title: 'Premium Quality Tempeh',
+                hero_tagline: 'Made from selected soybeans with a hygienic process for the best taste and balanced nutrition.',
+                hero_cta: 'View Products',
+                about_title: 'About Us', about_subtitle: 'More than just tempeh, we serve health.',
+                about_desc_1: '**Tempe Sehat Nusantara** is a homemade tempeh producer highly committed to quality and cleanliness. We believe traditional Indonesian food deserves modern production standards without losing its original taste.',
+                about_desc_2: 'Starting from a simple kitchen in Ranggong, we are now here to meet the plant-based protein needs of Indonesian families with products that are not only delicious but also healthy and hygienic.',
+                about_vision_title: 'Our Vision', about_vision_text: 'To be a trusted tempeh producer that elevates traditional Indonesian cuisine through quality, cleanliness, and innovation.',
+                about_mission_title: 'Our Mission', about_mission_1: 'Use the best quality selected soybeans.',
+                about_mission_2: 'Maintain a hygienic and natural production process.', about_mission_3: 'Provide healthy and nutritious tempeh products for the community.',
+                services_title: 'Our Product Excellence', services_subtitle: 'Four pillars we uphold for you.',
+                service_1_title: 'Clean & Hygienic', service_1_desc: 'Our production process upholds high cleanliness standards to ensure contamination-free tempeh.',
+                service_2_title: 'Attractive Packaging', service_2_desc: 'Packaged modernly and neatly, keeping the tempeh quality durable and looking attractive in your kitchen.',
+                service_3_title: 'Natural & Healthy', service_3_desc: 'Made from natural fermentation without added preservatives, binders, or bleach. Pure and healthy.',
+                service_4_title: 'Rich in Nutrition', service_4_desc: 'An excellent source of plant-based protein, fiber, and vitamins to support your family\'s healthy lifestyle.',
+                catalog_title: 'Our Tempeh Catalog', catalog_subtitle: 'Available in two practical sizes.',
+                testi_title: 'What Our Customers Say?', testi_subtitle: 'Your satisfaction is our priority.',
+                testi_1_quote: '"The tempeh tastes delicious, savory, and dense. My child, who usually dislikes tempeh, now loves it. Truly healthy!"',
+                testi_1_author: '- Aiman Dwi Irianto',
+                testi_2_quote: '"I use it for my catering business. The tempeh is durable, doesn\'t smell quickly, and doesn\'t fall apart when cooked. The quality is stable."',
+                testi_2_author: '- Eva Ulandari',
+                testi_3_quote: '"I love the attractive and clean packaging. It looks different from tempeh in the market. The taste is also consistent!"',
+                testi_3_author: '- Sohita',
+                testi_4_quote: '"Neat and modern packaging. The tempeh is dense, nothing broken. Premium quality, highly recommended."',
+                testi_4_author: '- Chahya Rasya MT Umar',
+                testi_5_quote: '"Healthy and natural. I can see the whole soybeans. It tastes purely like tempeh, no weird aftertaste."',
+                testi_5_author: '- Maria A Kristi Rahalus',
+                testi_6_quote: '"This is my go-to tempeh! Stays fresh in the fridge, doesn\'t darken quickly, and it\'s always a family favorite when cooked."',
+                testi_6_author: '- Paulina Fenanlampir',
+                contact_title: 'Contact & Ordering', contact_subtitle: 'Contact us for orders or partnerships.',
+                form_title: 'Send Your Message', form_name: 'Full Name', form_email: 'Your Email', form_message: 'Your Message', form_submit: 'Send Message',
+                form_success: 'Your message has been sent! Thank you.',
+                info_title: 'Our Contact Info', info_address: 'JLN. BTN RANGGONG PERMAI BLOK C11 NO 6.', info_email_addr: 'produsentempe@gmail.com', info_phone: '+62 812-3456-7890',
+                footer_slogan: 'Taste of Tradition, Modern Quality.', footer_quick_links: 'Quick Links', footer_privacy: 'Privacy Policy',
+                footer_services: 'Excellence', service_1_title_short: 'Clean & Hygienic', service_2_title_short: 'Attractive Packaging', service_3_title_short: 'Natural & Healthy', service_4_title_short: 'Rich in Nutrition',
+                footer_newsletter: 'Reseller Info', footer_sub_text: 'Get the latest partnership info.', footer_email_placeholder: 'Your Email', footer_subscribe_btn: 'Subscribe',
+                footer_copyright: '&copy; 2025 Tempe Sehat Nusantara. All Rights Reserved.',
+                modal_features_title: 'Key Features:',
+                product_cta: 'View Details',
+                product_btn_close: 'Close',
+            }
+        };
+
+        // Data Produk Katalog (Diperbarui untuk Tempe)
+        const products = [
+            {
+                id: 1,
+                name_id: 'Tempe Ukuran Sedang',
+                name_en: 'Medium Size Tempeh',
+                desc_short_id: 'Tempe segar, pas untuk konsumsi harian keluarga kecil Anda.',
+                desc_short_en: 'Fresh tempeh, perfect for the daily consumption of your small family.',
+                price: 'Rp 5.000,-',
+                img_url: 'https://i.imgur.com/gA9mUqW.jpeg', // Gambar tempe yang Anda berikan
+                desc_full_id: 'Tempe berkualitas kami ukuran sedang (sekitar 250g) dibuat dari 100% kedelai pilihan non-GMO. Proses fermentasi alami kami menjamin rasa yang gurih, tekstur yang padat, dan nutrisi yang terjaga.',
+                desc_full_en: 'Our medium size (approx. 250g) quality tempeh is made from 100% non-GMO selected soybeans. Our natural fermentation process guarantees a savory taste, firm texture, and preserved nutrients.',
+                features_id: ['Berat Bersih: ~250g', '100% Kedelai Pilihan', 'Tanpa Bahan Pengawet', 'Kaya Protein & Serat'],
+                features_en: ['Net Weight: ~250g', '100% Selected Soybeans', 'No Preservatives', 'Rich in Protein & Fiber'],
+            },
+            {
+                id: 2,
+                name_id: 'Tempe Ukuran Besar',
+                name_en: 'Large Size Tempeh',
+                desc_short_id: 'Ukuran jumbo untuk kebutuhan usaha kuliner atau stok keluarga.',
+                desc_short_en: 'Jumbo size for culinary business needs or family stock.',
+                price: 'Rp 10.000,-',
+                img_url: 'https://i.imgur.com/gA9mUqW.jpeg', // --- PERUBAHAN DI SINI --- (Diganti dari placeholder)
+                desc_full_id: 'Tempe ukuran besar kami (sekitar 500g) menawarkan nilai lebih untuk kebutuhan Anda. Kualitas yang sama, ukuran dua kali lipat. Ideal untuk restoran, katering, atau Anda yang tidak bisa berhenti makan tempe.',
+                desc_full_en: 'Our large size tempeh (approx. 500g) offers more value for your needs. Same quality, double the size. Ideal for restaurants, catering, or those who just can\'t stop eating tempeh.',
+                features_id: ['Berat Bersih: ~500g', 'Kualitas Premium', 'Harga Lebih Hemat', 'Selalu Segar Setiap Hari'],
+                features_en: ['Net Weight: ~500g', 'Premium Quality', 'Best Value', 'Always Fresh Daily'],
+            },
+        ];
+        
+        // 2. FUNGSI UTAMA (Tidak perlu diubah, hanya datanya saja)
+
+        // --- PEMINDAHAN FUNGSI UNTUK MENGHINDARI REFERENCE ERROR ---
+        const productList = document.getElementById('product-list');
+        const productModal = document.getElementById('product-modal');
+        const closeModalButton = document.getElementById('close-modal');
+        const modalContentWrapper = document.getElementById('modal-content-wrapper');
+        
+        const showProductModal = (id, lang) => {
+            const product = products.find(p => p.id === parseInt(id));
+            if (!product) return;
+
+            const isID = lang === 'id';
+            const features = isID ? product.features_id : product.features_en;
+            const featureListHTML = features.map(feature => `<li>${feature}</li>`).join('');
+
+            document.getElementById('modal-image').src = product.img_url;
+            document.getElementById('modal-name').textContent = isID ? product.name_id : product.name_en;
+            document.getElementById('modal-price').textContent = product.price;
+            document.getElementById('modal-full-desc').textContent = isID ? product.desc_full_id : product.desc_full_en;
+            document.getElementById('modal-feature-list').innerHTML = featureListHTML;
+
+            productModal.classList.remove('hidden');
+            setTimeout(() => {
+                productModal.style.opacity = 1;
+                modalContentWrapper.style.transform = 'scale(1)';
+                modalContentWrapper.style.opacity = 1;
+                lucide.createIcons();
+            }, 10);
+        };
+
+        const hideProductModal = () => {
+            productModal.style.opacity = 0;
+            modalContentWrapper.style.transform = 'scale(0.95)';
+            modalContentWrapper.style.opacity = 0;
+            setTimeout(() => {
+                productModal.classList.add('hidden');
+            }, 300);
+        };
+
+        const renderProductCatalog = (lang) => {
+            productList.innerHTML = '';
+            const isID = lang === 'id';
+
+            products.forEach((product, index) => {
+                const card = document.createElement('div');
+                card.className = 'product-card light-mode bg-surface-light dark:bg-primary-dark rounded-xl shadow-lg border border-secondary-gray dark:border-gray-700 overflow-hidden transform hover:shadow-2xl hover:scale-[1.01] transition-ease cursor-pointer animate-fadeInUp';
+                card.style.animationDelay = `${0.3 + index * 0.1}s`;
+
+                card.innerHTML = `
+                    <img src="${product.img_url}" onerror="this.onerror=null;this.src='https://placehold.co/400x250/E5E7EB/0A192F?text=Image+Error'" alt="${isID ? product.name_id : product.name_en}" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-xl font-serif font-bold mb-2 h-14 text-primary-dark dark:text-text-light">${isID ? product.name_id : product.name_en}</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 h-10">${isID ? product.desc_short_id : product.desc_short_en}</p>
+                        <p class="text-2xl font-semibold text-accent-gold mb-4">${product.price}</p>
+                        <button class="cta-button w-full px-4 py-2 text-md font-semibold rounded-md bg-accent-gold text-primary-dark hover:bg-accent-gold-dark transition-ease" data-product-id="${product.id}" data-lang-key="product_cta">
+                            ${isID ? 'Lihat Detail' : 'View Details'}
+                        </button>
+                    </div>
+                `;
+                productList.appendChild(card);
+            });
+
+            document.querySelectorAll('[data-product-id]').forEach(button => {
+                button.addEventListener('click', () => showProductModal(button.getAttribute('data-product-id'), lang));
+            });
+        };
+        
+        /**
+         * Mengatur Mode Terang/Gelap (Light/Dark Mode)
+         */
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const appContainer = document.getElementById('app-container');
+
+        const initializeTheme = () => {
+            let theme = localStorage.getItem('theme');
+            if (!theme) {
+                theme = 'light';
+                localStorage.setItem('theme', theme);
+            }
+            applyTheme(theme);
+        };
+
+        const applyTheme = (theme) => {
+            const isDark = theme === 'dark';
+            body.className = isDark ? 'dark-mode' : 'light-mode';
+            document.documentElement.classList.toggle('dark', isDark);
+
+            themeToggle.innerHTML = isDark
+                ? '<i data-lucide="sun" class="w-6 h-6 text-accent-gold"></i>'
+                : '<i data-lucide="moon" class="w-6 h-6 text-primary-dark"></i>';
+            lucide.createIcons();
+        };
+
+        const toggleTheme = () => {
+            const currentTheme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            localStorage.setItem('theme', newTheme);
+            applyTheme(newTheme);
+        };
+
+        themeToggle.addEventListener('click', toggleTheme);
+        initializeTheme();
+
+        /**
+         * Mengatur Toggle Bahasa (Indonesia/Inggris)
+         */
+        const langToggle = document.getElementById('lang-toggle');
+
+        const applyLanguage = (lang) => {
+            document.querySelectorAll('[data-lang-key]').forEach(element => {
+                const key = element.getAttribute('data-lang-key');
+                let text = translations[lang][key];
+
+                if (text && element.tagName !== 'INPUT' && element.tagName !== 'TEXTAREA') {
+                    text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                    element.innerHTML = text;
+                } else if (text) {
+                    element.setAttribute('placeholder', text);
+                }
+            });
+
+            renderProductCatalog(lang); 
+            localStorage.setItem('lang', lang);
+        };
+        
+        const initialLang = localStorage.getItem('lang') || 'id';
+        applyLanguage(initialLang);
+
+        langToggle.textContent = initialLang === 'id' ? 'ID | EN' : 'EN | ID';
+        langToggle.addEventListener('click', () => {
+            const newLang = localStorage.getItem('lang') === 'id' ? 'en' : 'id';
+            langToggle.textContent = newLang === 'id' ? 'ID | EN' : 'EN | ID';
+            applyLanguage(newLang);
+        });
+
+        /**
+         * Listener Modal
+         */
+        closeModalButton.addEventListener('click', hideProductModal);
+        productModal.addEventListener('click', (e) => {
+            if (e.target === productModal) {
+                hideProductModal();
+            }
+        });
+
+        /**
+         * Mengatur Menu Mobile
+         */
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        const toggleMobileMenu = () => {
+            const isHidden = mobileMenu.classList.contains('opacity-0');
+            if (isHidden) {
+                mobileMenu.classList.remove('opacity-0', '-translate-y-full', 'pointer-events-none');
+                mobileMenu.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                mobileMenu.classList.remove('opacity-100', 'translate-y-0');
+                mobileMenu.classList.add('opacity-0', '-translate-y-full', 'pointer-events-none');
+            }
+        };
+
+        mobileMenuButton.addEventListener('click', toggleMobileMenu);
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', toggleMobileMenu);
+        });
+
+        /**
+         * Mengatur Animasi Scroll (Observer)
+         */
+        const observeElements = document.querySelectorAll('.animate-fadeInUp, .service-card, .product-card');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+        });
+
+        observeElements.forEach(element => {
+            element.classList.remove('animate-fadeInUp');
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+            element.classList.add('transition-ease');
+            element.classList.add('animate-fadeInUp');
+            observer.observe(element);
+        });
+
+        const style = document.createElement('style');
+        style.textContent = `
+            .animate-fadeInUp:not(.is-visible) {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            .animate-fadeInUp.is-visible {
+                opacity: 1;
+                transform: translateY(0);
+                transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+            }
+        `;
+        document.head.appendChild(style);
+
+        /**
+         * Pengaturan Form Kontak (Mockup)
+         */
+        const contactForm = document.getElementById('contact-form');
+        const formMessage = document.getElementById('form-message');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            console.log('Pesan Terkirim (Simulasi):', { name, email, message });
+            formMessage.classList.remove('hidden');
+            contactForm.reset();
+            setTimeout(() => {
+                formMessage.classList.add('hidden');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
